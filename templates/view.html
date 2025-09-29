@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Page</title>
+      <style>
+        body {
+            background-color: aqua;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;              /* Increase width of table */
+            font-size: 20px;         /* Increase text size */
+        }
+        th, td {
+            border: 2px solid black;
+            padding: 15px;           /* Add more padding for larger cells */
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 22px;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <center><table>
+        <tr>
+            <h1><th>ID</th></h1>
+            <h1><th>Title</th></h1>
+            <h1><th>Author</th></h1>
+            <h1><th>published_year</th></h1>
+            <h1><th>Gender</th></h1>
+            <h1><th>Update</th></h1>
+            <h1><th>Delete</th></h1>
+        </tr>
+        {% for i in view %}
+        <tr>
+            <h2><td>{{i.id}}</td></h2>
+            <h2><td>{{i.title}}</td></h2>
+            <h2><td>{{i.author}}</td></h2>
+            <h2><td>{{i.published_year}}</td></h2>
+            <h2><td>{{i.gender}}</td></h2>
+            <td><button><a href="/update/{{i.id}}">update</a></button></td>
+            <td><button><a href="/delete/{{i.id}}">delete</a></button></td>
+        </tr>
+        {% endfor %}
+    </table></center>
+    
+</body>
+</html>

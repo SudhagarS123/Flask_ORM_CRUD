@@ -1,0 +1,11 @@
+<h2>ID:{{drop.id}}</h2>
+<h2>Title:{{drop.title}}</h2>
+<h2>Author:{{drop.author}}</h2>
+<h2>Published_year:{{drop.published_year}}</h2>
+<h2>Gender:{{drop.gender}}</h2>
+
+<form action="/delete/{{drop.id}}" method="post">
+    <input type="submit" value="Delete">
+</form>
+
+<button><a href="/read">NOT Delete</a></button>
